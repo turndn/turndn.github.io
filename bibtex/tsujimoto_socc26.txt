@@ -1,0 +1,17 @@
+@inproceedings{10.1145/3828161.3857888,
+author = {Tsujimoto, Yuki and Yasukata, Kenichi and Ishiguro, Kenta and Kono, Kenji},
+title = {Interrupt-Free I/O Event Handling},
+year = {2026},
+isbn = {9798400728167},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3828161.3857888},
+doi = {10.1145/3828161.3857888},
+abstract = {This paper presents Broad Poll (bpoll), an extension of event handling services in Operating Systems (OSes). bpoll enables CPU core sharing among processes that disable hardware interrupts for I/O devices and instead detect events by continuously monitoring event indicators, such as device registers, in busy-polling loops, as is typical in Data Plane Development Kit (DPDK)-based applications. The problem is that the busy-polling approach, despite its performance benefits, wastes CPU cycles on event monitoring and degrades the performance of other runnable applications when busy-polling applications are consolidated on the same CPU core. The problem stems from the fact that a process scheduler cannot deschedule busy-polling processes while they are waiting for new events, because these processes disable hardware interrupts, which normally provide the trigger for resuming them upon event arrival. bpoll enables a process scheduler to deschedule busy-polling processes when no events are pending, and to resume them when new events arrive, without relying on hardware interrupts. The challenge is to design a method, instead of using hardware interrupt handlers, to initiate the procedure for resuming an event-waiting process that has been descheduled by a process scheduler. Our key idea is to expand the scope of event polling in event APIs. Traditional event APIs allow a process to poll only its own event sources. In contrast, bpoll allows a process to poll a broader range of event sources, namely those associated with other processes, enabling the currently running process to detect events on behalf of descheduled processes. We have developed a prototype of bpoll by implementing a scheduling mechanism in user space. Our experimental results show that bpoll allows us to take the best of both worlds: the low consolidation cost of the interrupt-based approach and the absence of interrupt overhead as in the busy-polling approach. As a result, consolidated DPDK-based applications do not experience the significant performance degradation observed in the traditional busy-polling approach, while achieving 30.1\% higher throughput and 82.4\% lower 99.9th-percentile latency than the interrupt-based approach.},
+booktitle = {Proceedings of the 2026 ACM Symposium on Cloud Computing Volume 2},
+pages = {534–547},
+numpages = {14},
+keywords = {I/O event handling, busy polling, hardware interrupts, process scheduling, DPDK},
+location = {Singapore, Singapore},
+series = {SoCC '26}
+}
